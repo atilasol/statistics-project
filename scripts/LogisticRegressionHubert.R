@@ -1,5 +1,5 @@
 library(tidyverse)
-
+library(gt)
 
 
 
@@ -84,8 +84,7 @@ results_a <- tibble(
 results_a
 
 
-install.packages("gt")
-library(gt)
+
 
 table_a <- results_a %>%
   mutate(
@@ -223,12 +222,98 @@ table_c
 
 ## POINT 4-> COMPARING PREDICTIVE MODELS
 
+#creating training and test sets
+
+set.seed(67)
+
+trainidx <- sample(
+  
+            1:nrow(clilog),
+            size = floor(0.8 * nrow(clilog))
+)
+
+clilog_train <- clilog[trainidx,]
+
+clilog_test <- clilog[-trainidx,]
+
+
+
+
+## fitting the models
+
+# with no receptors
+
+
+model_at_noreceptors <- glm(relapse ~ age10 + size_cm + grade + log2_nodes,
+                          data = clilog_train,
+                          family = binomial(link = "logit"))
+
+
+pred_noreceptors <- predict(model_at_noreceptors,
+                            newdata = clilog_test,
+                            type = "response")
+
+head(pred_noreceptors)
+
+
+y_test <- clilog_test$relapse
+
+
+mlogloss_noreceptors <- - mean(y_test * log(pred_noreceptors) + 
+                             (1 - y_test)* log(1 - pred_noreceptors))
+
+
+
+
+mlogloss_noreceptors
+
+
+
+
+### with receptors 
+
+model_at_receptors <- glm(relapse ~ age10 + size_cm + grade + log2_nodes
+                            + er_status + pr_status + her2_status,
+                            data = clilog_train,
+                            family = binomial(link = "logit"))
+
+
+pred_receptors <- predict(model_at_receptors,
+                            newdata = clilog_test,
+                            type = "response")
+
+head(pred_receptors)
+
+
+y_test <- clilog_test$relapse
+
+
+mlogloss_receptors <- - mean(y_test * log(pred_receptors) + 
+                                 (1 - y_test)* log(1 - pred_receptors))
+
+
+
+
+mlogloss_receptors
 
 
 
 
 
+# comparing models performance
 
 
+loss_comparison <- tibble(
+  model = c("With receptors", "Without receptors", "Difference"),
+  log_loss = c(
+    mlogloss_receptors,
+    mlogloss_noreceptors,
+    mlogloss_noreceptors - mlogloss_receptors
+  )
+) %>%
+  gt() %>%
+  fmt_number(columns = log_loss, decimals = 5)
 
+
+loss_comparison
 
