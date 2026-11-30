@@ -1,0 +1,4 @@
+"method","converged","iterations","log_likelihood","max_abs_difference_from_glm"
+"Newton",TRUE,5,-1142.22991993714,8.88155701872506e-07
+"Fisher scoring",TRUE,7,-1142.22991993714,8.88386454150902e-07
+"glm probit",TRUE,4,-1142.22991993765,0
