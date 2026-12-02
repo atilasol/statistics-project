@@ -1,0 +1,48 @@
+Patients: 1904 | node-positive: 911 | node-negative: 993 | genes: 173 
+
+(a) Significant at 5% without adjustment: 54 of 173 
+    Expected if all null hypotheses were true: 8.65 
+
+(b) and (c) Significant genes by method
+
+
+|Method             |Reject if     | Significant genes|
+|:------------------|:-------------|-----------------:|
+|No adjustment      |p < 0.05      |                54|
+|Bonferroni         |p < 0.000289  |                10|
+|Benjamini-Hochberg |p <= 0.007605 |                29|
+
+(c) Genes significant under Benjamini-Hochberg (sorted by p-value)
+
+
+|Gene    | Mean difference (pos - neg)|     W| p-value| Bonferroni |
+|:-------|---------------------------:|-----:|-------:|:----------:|
+|RUNX1   |                      -0.193| -6.26| 3.8e-10|    Yes     |
+|RPGR    |                      -0.076| -4.95| 7.3e-07|    Yes     |
+|NCOA3   |                       0.107|  4.83| 1.4e-06|    Yes     |
+|NCOR2   |                      -0.104| -4.45| 8.7e-06|    Yes     |
+|TBX3    |                      -0.160| -4.15| 3.4e-05|    Yes     |
+|NF1     |                      -0.045| -4.11| 4.0e-05|    Yes     |
+|FLT3    |                      -0.075| -3.90| 9.8e-05|    Yes     |
+|LAMB3   |                      -0.151| -3.90| 9.8e-05|    Yes     |
+|HERC2   |                      -0.047| -3.80| 1.4e-04|    Yes     |
+|PPP2R2A |                      -0.086| -3.63| 2.8e-04|    Yes     |
+|SF3B1   |                       0.067|  3.56| 3.7e-04|     No     |
+|DNAH11  |                       0.031|  3.50| 4.7e-04|     No     |
+|BAP1    |                      -0.051| -3.36| 7.9e-04|     No     |
+|GATA3   |                      -0.226| -3.28| 1.0e-03|     No     |
+|SETD2   |                      -0.048| -3.24| 1.2e-03|     No     |
+|SMARCC2 |                      -0.067| -3.20| 1.4e-03|     No     |
+|PTPRM   |                      -0.079| -3.15| 1.6e-03|     No     |
+|AHNAK   |                      -0.085| -3.12| 1.8e-03|     No     |
+|KLRG1   |                       0.077|  3.10| 1.9e-03|     No     |
+|CDH1    |                       0.170|  3.02| 2.5e-03|     No     |
+|PRKCQ   |                       0.065|  2.98| 2.9e-03|     No     |
+|PRKCE   |                      -0.048| -2.95| 3.2e-03|     No     |
+|PTEN    |                      -0.065| -2.94| 3.2e-03|     No     |
+|MAP2K4  |                      -0.080| -2.87| 4.1e-03|     No     |
+|ASXL1   |                      -0.044| -2.87| 4.1e-03|     No     |
+|H2BC4   |                       0.084|  2.82| 4.9e-03|     No     |
+|KRAS    |                       0.050|  2.72| 6.5e-03|     No     |
+|NEK1    |                      -0.042| -2.68| 7.4e-03|     No     |
+|CASP8   |                       0.036|  2.67| 7.6e-03|     No     |
