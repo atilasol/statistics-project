@@ -1,5 +1,7 @@
 # Core likelihood and optimization routines for probit regression.
-# This file deliberately uses base R only.
+
+#   X is the design matrix (one row per patient) and y is the vector. 
+# of bianry outcomes. beta contains one coefficient per column of X.
 
 probit_loglik <- function(beta, X, y, eps = 1e-12) {
   eta <- drop(X %*% beta)

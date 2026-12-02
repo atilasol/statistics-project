@@ -1,14 +1,4 @@
-# Probit section: data preparation, custom optimization, validation and output.
-# Run this file from any directory with:
-#   & 'C:\Program Files\R\R-4.5.1\bin\Rscript.exe' scripts/probit_analysis.R
-
-command_args <- commandArgs(trailingOnly = FALSE)
-file_arg <- grep("^--file=", command_args, value = TRUE)
-if (length(file_arg) != 1L) stop("Run this analysis with Rscript.")
-
-script_path <- normalizePath(sub("^--file=", "", file_arg), mustWork = TRUE)
-project_root <- normalizePath(file.path(dirname(script_path), ".."), mustWork = TRUE)
-
+project_root <- getwd()
 source(file.path(project_root, "scripts", "probit_functions.R"))
 
 clinical <- read.csv(
@@ -61,7 +51,7 @@ if (max_newton_glm_difference > 1e-6 || max_fisher_glm_difference > 1e-6) {
   stop("Custom estimates do not agree with glm() to the required tolerance.")
 }
 
-results_dir <- file.path(project_root, "results", "probit")
+results_dir <- file.path(project_root, "output", "probit")
 dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
 
 coefficient_comparison <- data.frame(
@@ -180,9 +170,3 @@ legend(
 par(old_par)
 dev.off()
 
-cat("Relapse dataset:", nrow(relapse_data), "patients\n")
-cat("Newton iterations:", newton_fit$iterations, "\n")
-cat("Fisher scoring iterations:", fisher_fit$iterations, "\n")
-cat("Maximum |Newton - glm|:", format(max_newton_glm_difference, scientific = TRUE), "\n")
-cat("Maximum |Fisher - glm|:", format(max_fisher_glm_difference, scientific = TRUE), "\n")
-cat("Results written to:", results_dir, "\n")
