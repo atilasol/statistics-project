@@ -1,7 +1,11 @@
 # METABRIC Part A: multiple testing, questions (a) to (c).
 # Run from the repo root: Rscript scripts/multiple_testing_emil.R
+# Everything printed is also saved to output/multiple_testing/multiple_testing_output.txt
 
 library(knitr)  # kable()
+
+dir.create("output/multiple_testing", recursive = TRUE, showWarnings = FALSE)
+sink("output/multiple_testing/multiple_testing_output.txt", split = TRUE)
 
 alpha <- 0.05
 
@@ -72,3 +76,5 @@ gene_table <- data.frame(
 
 cat("\n(c) Genes significant under Benjamini-Hochberg (sorted by p-value)\n")
 print(kable(gene_table, align = "lrrrc"))
+
+sink()
