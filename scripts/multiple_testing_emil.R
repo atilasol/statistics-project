@@ -77,4 +77,18 @@ gene_table <- data.frame(
 cat("\n(c) Genes significant under Benjamini-Hochberg (sorted by p-value)\n")
 print(kable(gene_table, align = "lrrrc"))
 
+# (c) Benjamini-Hochberg plot: sorted p-values against rank, with the three thresholds
+png("output/multiple_testing/bh_plot.png", width = 1800, height = 1100, res = 300)
+par(mar = c(4, 4, 1, 1))
+shown <- 1:60  # zoom on the smallest p-values, where the cut-offs are
+plot(shown, res$p[shown], log = "y", pch = ifelse(res$bh[shown], 19, 1), cex = 0.7,
+     xlab = "Rank i", ylab = "Ordered p-value (log scale)")
+lines(shown, bh_line[shown], col = "red")
+abline(h = alpha, lty = 3)
+abline(h = bonf_threshold, lty = 2)
+legend("bottomright", bty = "n", cex = 0.7,
+       legend = c("BH line i*alpha/m", "Bonferroni alpha/m", "Unadjusted alpha", "Rejected by BH"),
+       col = c("red", "black", "black", "black"), lty = c(1, 2, 3, NA), pch = c(NA, NA, NA, 19))
+invisible(dev.off())
+
 sink()
